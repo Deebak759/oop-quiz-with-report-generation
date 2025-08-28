@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java Quiz</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 {
+    text-align: center;
+  }
+  .question {
+    margin-bottom: 15px;
+  }
+  .answers label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+  #report {
+    margin-top: 30px;
+    background-color: #eef;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .correct {
+    color: green;
+  }
+  .incorrect {
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<h1>Java Quiz</h1>
+
+<form id="quizForm">
+
+  <div class="question" id="q1">
+    <p>1. What is the size of int in Java?</p>
+    <div class="answers">
+      <label><input type="radio" name="q1" value="8"> 8 bits</label>
+      <label><input type="radio" name="q1" value="16"> 16 bits</label>
+      <label><input type="radio" name="q1" value="32"> 32 bits</label>
+      <label><input type="radio" name="q1" value="64"> 64 bits</label>
+    </div>
+  </div>
+
+  <div class="question" id="q2">
+    <p>2. Which of these is not a Java keyword?</p>
+    <div class="answers">
+      <label><input type="radio" name="q2" value="static"> static</label>
+      <label><input type="radio" name="q2" value="Boolean"> Boolean</label>
+      <label><input type="radio" name="q2" value="void"> void</label>
+      <label><input type="radio" name="q2" value="private"> private</label>
+    </div>
+  </div>
+
+  <div class="question" id="q3">
+    <p>3. What is the default value of a boolean variable in Java?</p>
+    <div class="answers">
+      <label><input type="radio" name="q3" value="true"> true</label>
+      <label><input type="radio" name="q3" value="false"> false</label>
+      <label><input type="radio" name="q3" value="null"> null</label>
+      <label><input type="radio" name="q3" value="0"> 0</label>
+    </div>
+  </div>
+
+  <div class="question" id="q4">
+    <p>4. Which of the following is used to handle exceptions in Java?</p>
+    <div class="answers">
+      <label><input type="radio" name="q4" value="try-catch"> try-catch</label>
+      <label><input type="radio" name="q4" value="if-else"> if-else</label>
+      <label><input type="radio" name="q4" value="for-loop"> for-loop</label>
+      <label><input type="radio" name="q4" value="switch"> switch</label>
+    </div>
+  </div>
+
+  <button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div id="report" style="display:none;"></div>
+
+<script>
+  const answers = {
+    q1: '32',
+    q2: 'Boolean',
+    q3: 'false',
+    q4: 'try-catch'
+  };
+
+  function submitQuiz() {
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let reportHTML = "<h2>Quiz Report</h2><ol>";
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name=${q}]:checked`);
+      if (selected) {
+        const userAnswer = selected.value;
+        const correctAnswer = answers[q];
+        if (userAnswer === correctAnswer) {
+          score++;
+          reportHTML += `<li class="correct">Correct! Question ${q.slice(1)}: Your answer: <strong>${userAnswer}</strong></li>`;
+        } else {
+          reportHTML += `<li class="incorrect">Incorrect! Question ${q.slice(1)}: Your answer: <strong>${userAnswer}</strong>, Correct answer: <strong>${correctAnswer}</strong></li>`;
+        }
+      } else {
+        reportHTML += `<li class="incorrect">No answer selected for Question ${q.slice(1)}. Correct answer: <strong>${answers[q]}</strong></li>`;
+      }
+    }
+    reportHTML += `</ol><h3>Your score: ${score} out of ${total} (${Math.round((score/total)*100)}%)</h3>`;
+    document.getElementById('report').innerHTML = reportHTML;
+    document.getElementById('report').style.display = 'block';
+
+    // Scroll to report
+    document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
